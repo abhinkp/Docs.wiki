@@ -80,7 +80,7 @@ The alerts triggering in this channel are from Google AppEngine Application. Her
 
 ### Steps for Handling and Escalating GAE Alerts
 
-1. Click on the link mentioned in the alert. This will take you to the Stackdriver Interface or you can directly access the [Stackdriver Interface](https://app.google.stackdriver.com/services/app-engine?project=analytics-production)
+1. Click on the link mentioned in the alert. This will take you to the Stackdriver Interface or you can directly access the [Stackdriver Interface](https://app.google.stackdriver.com/services/app-engine?project=analytics-production) 
 
 2. Check for the service in the left column "Logging" for which you get the Alert and click on that. For Eg. X-cast. 
 
