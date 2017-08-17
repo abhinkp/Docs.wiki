@@ -1,4 +1,4 @@
-# NOC-SLACK-ALERTS
+# **NOC-SLACK-ALERTS**
 
 ## Introduction to Noc-Slack-Alerts
 
@@ -9,7 +9,7 @@ Slack is a real-time messaging and communication tool. It surely reduces the nee
 We have maintained specific channels in slack for specific alerts. These alerts will be notified in their corresponding channels when they are triggered. The different channels are as follows:
 
 * [Noc-Alerts](#noc-alerts)
-    * [Steps for verifying long running downloader process](#steps-for-verifying-long-running-downloader process)
+    * [Steps for verifying long running downloader process](#steps-for-verifying-long-running-downloader-process)
 * [Producer-Tools-Alerts](#producer-tools-alerts)
     * [Steps for Analysing GAE Alerts](#steps-for-analysing-gae-alerts)
    
