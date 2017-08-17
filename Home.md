@@ -9,18 +9,18 @@ Slack is a real-time messaging and communication tool. It surely reduces the nee
 We have maintained specific channels in slack for specific alerts. These alerts will be notified in their corresponding channels when they are triggered. The different channels are as follows:
 
 * [Noc-Alerts](#noc-alerts)
-    * [Steps for verifying long running downloader process](#steps-for-verifying-long-running-downloader-process)
+    * [Actions to be taken for long running downloader process](#actions-to-be-taken-for-long-running-downloader-process)
 * [Appengine-Monitoring](#appengine-monitoring)
-    * [Steps for Analysing GAE Alerts](#steps-for-analysing-gae-alerts)
+    * [Steps for Handling and escalating GAE Alerts](#steps-for-handling-and-escalating-gae-alerts)
 * [Git-Config-Errors](#git-config-errors)
-    * [Steps for analysing Git pull failed alerts](#Steps-for-analysing-git-pull-failed-alerts)
+    * [Debugging Git pull failed alerts](#debugging-git-pull-failed-alerts)
    
 
 ## Noc-Alerts
 
 The alerts triggering in channel are for long running downloader process. We have to analyse these process and have to check whether the processes are running or not to avoid unnecessary resource usage of the server.
 
-### Steps for verifying long running downloader process
+### Actions to be taken for long running downloader process
 
 1. Login to the server. For example: 35.185.107.165
 
@@ -78,7 +78,7 @@ sudo strace -p 31249
 
 The alerts triggering in this channel are from Google AppEngine Application. 
 
-### Steps for Analysing GAE Alerts
+### Steps for Handling and escalating GAE Alerts
 
 1. Click on the link mentioned in the alert. This will take you to the Stackdriver Interface or you can directly access the [Stackdriver Interface](https://app.google.stackdriver.com/services/app-engine?project=analytics-production)
 
@@ -95,7 +95,7 @@ The alerts triggering in this channel are from Google AppEngine Application.
 
 In this channel we will get the alerts whenever the server fails to pull from Git.
 
-### Steps for analysing Git pull failed alerts
+### Debugging Git pull failed alerts
 
 1. Login to the server mentioned in the Alert. For example: `nodejs-dl-ml-east1b-6.gc.lsops.org`. You can get the IP address of this server from [Sensu](https://sensu.lsops.org/#/clients)
 
