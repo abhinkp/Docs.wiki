@@ -12,6 +12,8 @@ We have maintained specific channels in slack for specific alerts. These alerts 
     * [Steps for verifying long running downloader process](#steps-for-verifying-long-running-downloader-process)
 * [Appengine-Monitoring](#appengine-monitoring)
     * [Steps for Analysing GAE Alerts](#steps-for-analysing-gae-alerts)
+* [Git-Config-Errors](#git-config-errors)
+    * [Steps for analysing Git pull failed alerts](#Steps-for-analysing-git-pull-failed-alerts)
    
 
 ## Noc-Alerts
@@ -87,3 +89,30 @@ The alerts triggering in this channel are from Google AppEngine Application.
 4. Check for the end points that are taking more than 2s and inform the same to Producer-Tools team.
 
 5. If the alerts are not resolving within 10-15 mins, escalate to Producer-Tools team.
+
+
+## Git-Config-Errors
+
+In this channel we will get the alerts whenever the server fails to pull from Git.
+
+### Steps for analysing Git pull failed alerts
+
+1. Login to the server mentioned in the Alert. For example: `nodejs-dl-ml-east1b-6.gc.lsops.org`. You can get the IP address of this server from [Sensu](https://sensu.lsops.org/#/clients)
+
+2. Check puppet log in the server `/var/log/ls-cloud-instance-configure.log`
+```
+2017-08-17 08:14:35,179 - ls-cloud-instance-configure - ERROR -   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100    22  100    22    0     0   4591      0 --:--:-- --:--:-- --:--:-- 11000
+
+2017-08-17 08:14:35,179 - ls-cloud-instance-configure - INFO - Executing - puppet apply --modulepath=/etc/puppet/modules/puppet2-7-23/ -e 'include cloud::masterless::nodejs_downloaders_gc'
+2017-08-17 08:14:56,309 - ls-cloud-instance-configure - INFO - notice: Finished catalog run in 13.16 seconds
+
+2017-08-17 08:14:56,309 - ls-cloud-instance-configure - ERROR -   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100    22  100    22    0     0   7689      0 --:--:-- --:--:-- --:--:-- 22000
+
+2017-08-17 08:14:56,309 - ls-cloud-instance-configure - INFO - Reporting to sensu with check - nodejs-dl-ml-east1b-6.gc.lsops.org_cloud_puppet_configure : status - 0 -  message - ['Applied class : base_server::cloud::gce::masterless', 'Applied class : cloud::masterless::nodejs_downloaders_gc']
+2017-08-17-08:15:01 : Sleeping for 20 seconds before git pull.
+```
+3. Analyse the logs and see if NOC team can fix it. Or else escalate it to the corresponding team.
