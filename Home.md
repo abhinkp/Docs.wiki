@@ -11,7 +11,7 @@ We have maintained specific channels in slack for specific alerts. These alerts 
 * [Noc-Alerts](#noc-alerts)
     * [Actions to be taken for long running downloader process](#actions-to-be-taken-for-long-running-downloader-process)
 * [Appengine-Monitoring](#appengine-monitoring)
-    * [Steps for Handling and escalating GAE Alerts](#steps-for-handling-and-escalating-gae-alerts)
+    * [Steps for Handling and Escalating GAE Alerts](#steps-for-handling-and-escalating-gae-alerts)
 * [Git-Config-Errors](#git-config-errors)
     * [Debugging Git pull failed alerts](#debugging-git-pull-failed-alerts)
    
@@ -76,9 +76,9 @@ sudo strace -p 31249
 
 ## Appengine-Monitoring
 
-The alerts triggering in this channel are from Google AppEngine Application. 
+The alerts triggering in this channel are from Google AppEngine Application. Here, we can find the alerts for Producer-tools-dev's apps like PublicAPI, Leadcapture, Donations & Xcast. 
 
-### Steps for Handling and escalating GAE Alerts
+### Steps for Handling and Escalating GAE Alerts
 
 1. Click on the link mentioned in the alert. This will take you to the Stackdriver Interface or you can directly access the [Stackdriver Interface](https://app.google.stackdriver.com/services/app-engine?project=analytics-production)
 
